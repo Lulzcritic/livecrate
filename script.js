@@ -90,6 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 height: '0',
                 width: '0',
                 videoId: videoA,
+                host: 'https://www.youtube-nocookie.com',
                 playerVars: { 
                     'autoplay': 1, 
                     'controls': 0,
@@ -103,6 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 height: '0',
                 width: '0',
                 videoId: videoB,
+                host: 'https://www.youtube-nocookie.com',
                 playerVars: { 
                     'autoplay': 1, 
                     'controls': 0,
