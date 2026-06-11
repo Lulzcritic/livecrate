@@ -1,12 +1,12 @@
 :root {
     --bg-color: #000000;
     --text-color: #f0f0f0;
-    --text-muted: #888888;
+    --text-muted: #aaaaaa;
     --border-color: #333333;
     --border-light: #555555;
     
     /* OP-1 Colors */
-    --accent-orange: #ff4d00;
+    --accent-orange: #ff6a00;
     --accent-blue: #00bfff;
     --accent-green: #39ff14;
     --accent-yellow: #ffea00;

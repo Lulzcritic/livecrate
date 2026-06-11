@@ -50,7 +50,7 @@
                         <div class="demo-container">
                             <div class="demo-search">
                                 <span class="search-icon">>_</span>
-                                <input type="text" id="fake-search-input" placeholder="Search a track to mix..." autocomplete="off">
+                                <input type="text" id="fake-search-input" placeholder="Search a track to mix..." autocomplete="off" aria-label="Search track">
                             </div>
                             
                             <!-- Hidden YouTube Players -->
@@ -72,8 +72,8 @@
                             
                             <div class="demo-mixer">
                                 <div class="crossfader-container">
-                                    <label>CROSSFADER</label>
-                                    <input type="range" class="horizontal-fader crossfader-input" id="demo-crossfader" min="0" max="100" value="50">
+                                    <label for="demo-crossfader">CROSSFADER</label>
+                                    <input type="range" class="horizontal-fader crossfader-input" id="demo-crossfader" min="0" max="100" value="50" aria-label="Crossfader">
                                 </div>
                             </div>
 
