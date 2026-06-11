@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveCrate - The free and minimalist DJ application</title>
+    <meta name="description" content="Mix without limits. Just you, your PC, and YouTube. The free DJ app to create a real party vibe.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="grid-background"></div>
+    
+    <header class="header">
+        <div class="logo">
+            <img src="assets/logo.png" alt="LiveCrate Logo" class="logo-img">
+            LiveCrate
+        </div>
+        <nav class="nav">
+            <a href="#features">Features</a>
+            <a href="#download" class="nav-btn">Download</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="badge">V 0.1.0 // BETA</div>
+                <h1 class="hero-title">MIX WITHOUT<br><span class="accent-orange">LIMITS.</span></h1>
+                <p class="hero-subtitle">Just you, your PC, and YouTube. The free DJ app to create a real party vibe, without hardware or USB drives.</p>
+                
+                <div class="cta-group">
+                    <a href="#download" class="btn btn-primary">
+                        <span class="btn-text">GET LIVECRATE</span>
+                        <span class="btn-icon">↓</span>
+                    </a>
+                    <p class="os-support-text">Available for Windows, macOS, and Linux.</p>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="app-window">
+                    <div class="app-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                        <div class="app-title">LiveCrate.exe</div>
+                    </div>
+                    <div class="app-body demo-mode">
+                        <div class="demo-container">
+                            <div class="demo-search">
+                                <span class="search-icon">>_</span>
+                                <input type="text" id="fake-search-input" placeholder="Search a track to mix..." autocomplete="off">
+                            </div>
+                            
+                            <!-- Hidden YouTube Players -->
+                            <div id="player-a" style="display:none;"></div>
+                            <div id="player-b" style="display:none;"></div>
+                            
+                            <div class="demo-decks">
+                                <div class="demo-deck">
+                                    <div class="deck-label blue">DECK A</div>
+                                    <div class="track-title" id="title-a">Skrillex - Thistle</div>
+                                    <div class="playback-status" id="status-a">READY</div>
+                                </div>
+                                <div class="demo-deck">
+                                    <div class="deck-label orange">DECK B</div>
+                                    <div class="track-title" id="title-b">Ship Wrek - Over & Over</div>
+                                    <div class="playback-status" id="status-b">READY</div>
+                                </div>
+                            </div>
+                            
+                            <div class="demo-mixer">
+                                <div class="crossfader-container">
+                                    <label>CROSSFADER</label>
+                                    <input type="range" class="horizontal-fader crossfader-input" id="demo-crossfader" min="0" max="100" value="50">
+                                </div>
+                            </div>
+
+                            <div class="dj-controls">
+                                <button id="start-demo-btn" class="btn btn-primary dj-btn">
+                                    <span class="btn-text">START</span>
+                                </button>
+                                <button class="btn dj-btn fake-btn">
+                                    <span class="btn-text">CUE</span>
+                                </button>
+                                <button class="btn dj-btn fake-btn">
+                                    <span class="btn-text">STOP</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="feature-card">
+                <div class="feature-icon blue"></div>
+                <h3>100% CLOUD</h3>
+                <p>Instant access to all the sounds in the world via YouTube. No more prepping USB drives.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon green"></div>
+                <h3>ZERO HARDWARE</h3>
+                <p>A computer and an internet connection are all you need. Perfect for impromptu parties.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon yellow"></div>
+                <h3>PRO VIBE</h3>
+                <p>Smooth transitions and quality mixing to avoid the dreaded "Spotify playlist syndrome".</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon orange"></div>
+                <h3>SMART DETECTION</h3>
+                <p>Automatic BPM and musical key detection ensures you always know the exact tempo and tone of your tracks.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon blue"></div>
+                <h3>PERFECT MATCH</h3>
+                <p>Built-in match detection analyzes harmonic compatibility, guiding you to make flawless, musically in-tune transitions.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon red"></div>
+                <h3>AI STEMS</h3>
+                <p>Isolate and manipulate vocals, drums, bass, and melodies in real-time. Remix any track on the fly with unprecedented precision.</p>
+            </div>
+        </section>
+
+        <section id="interface" class="interface-section">
+            <h2 class="section-title">THE APP</h2>
+            <div class="interface-container">
+                <img src="assets/LiveCrate.png" alt="LiveCrate App Interface" class="interface-img">
+            </div>
+            
+            <div class="interface-highlights">
+                <div class="highlight-item">
+                    <h4 class="accent-blue">RADICAL MINIMALISM</h4>
+                    <p>Focus on what matters. No bloated menus, no distractions. Just the essential tools you need to create the perfect mix.</p>
+                </div>
+                <div class="highlight-item">
+                    <h4 class="accent-orange">ZERO LEARNING CURVE</h4>
+                    <p>Designed for intuition. Whether you're a seasoned pro or a complete beginner, you'll feel right at home in seconds.</p>
+                </div>
+                <div class="highlight-item">
+                    <h4 class="accent-green">FAMILIAR LAYOUT</h4>
+                    <p>Standard Deck A / Deck B configuration with professional EQs and crossfader dynamics. Everything is exactly where you expect it to be.</p>
+                </div>
+                <div class="highlight-item">
+                    <h4 class="accent-yellow">PREMIUM AESTHETICS</h4>
+                    <p>A clean, dark-mode workflow inspired by high-end hardware. Your music takes center stage, not complex software.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="download" class="download-section">
+            <h2 class="section-title">DOWNLOAD</h2>
+            <div class="download-grid">
+                <a href="#" class="download-card">
+                    <div class="os-icon win-icon">W</div>
+                    <div class="os-info">
+                        <h3>Windows</h3>
+                        <p>Windows 10 / 11 (64-bit)</p>
+                    </div>
+                    <div class="download-action">.EXE</div>
+                </a>
+                <a href="#" class="download-card">
+                    <div class="os-icon mac-icon">M</div>
+                    <div class="os-info">
+                        <h3>macOS</h3>
+                        <p>macOS 10.15+ (Intel & Apple Silicon)</p>
+                    </div>
+                    <div class="download-action">.DMG</div>
+                </a>
+                <a href="#" class="download-card">
+                    <div class="os-icon lin-icon">L</div>
+                    <div class="os-info">
+                        <h3>Linux</h3>
+                        <p>Ubuntu, Debian, Arch (AppImage)</p>
+                    </div>
+                    <div class="download-action">.AppImage</div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">LiveCrate</div>
+            <div class="footer-links">
+                <a href="#">Source Code</a>
+                <a href="#">Support</a>
+                <a href="#">Legal</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LiveCrate</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
