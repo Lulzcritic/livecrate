@@ -188,32 +188,39 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-    
-    // Windows Download Button GitHub API Integration
-    const winDownloadBtn = document.getElementById('win-download-btn');
-    if (winDownloadBtn) {
-        winDownloadBtn.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            const originalText = winDownloadBtn.querySelector('.download-action').innerText;
-            winDownloadBtn.querySelector('.download-action').innerText = '...';
-            
-            fetch('https://api.github.com/repos/lulzcritic/livecrate-app/releases/latest')
-                .then(response => response.json())
-                .then(data => {
-                    const msiAsset = data.assets && data.assets.find(asset => asset.name.endsWith('.msi'));
-                    if (msiAsset) {
-                        window.location.href = msiAsset.browser_download_url;
-                    } else {
-                        alert("The latest version is not available yet.");
-                        winDownloadBtn.querySelector('.download-action').innerText = originalText;
-                    }
-                })
-                .catch(error => {
-                    console.error("GitHub API Error:", error);
-                    alert("Unable to fetch the latest version. Please try again later.");
-                    winDownloadBtn.querySelector('.download-action').innerText = originalText;
-                });
-        });
-    }
+    // Download Buttons GitHub API Integration
+    const downloadConfig = [
+        { id: 'win-download-btn', ext: '.msi' },
+        { id: 'mac-download-btn', ext: '.dmg' },
+        { id: 'lin-download-btn', ext: '.AppImage' }
+    ];
+
+    downloadConfig.forEach(config => {
+        const btn = document.getElementById(config.id);
+        if (btn) {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const originalText = btn.querySelector('.download-action').innerText;
+                btn.querySelector('.download-action').innerText = '...';
+                
+                fetch('https://api.github.com/repos/lulzcritic/livecrate-app/releases/latest')
+                    .then(response => response.json())
+                    .then(data => {
+                        const asset = data.assets && data.assets.find(a => a.name.endsWith(config.ext));
+                        if (asset) {
+                            window.location.href = asset.browser_download_url;
+                        } else {
+                            alert("The latest version for this platform is not available yet.");
+                            btn.querySelector('.download-action').innerText = originalText;
+                        }
+                    })
+                    .catch(error => {
+                        console.error("GitHub API Error:", error);
+                        alert("Unable to fetch the latest version. Please try again later.");
+                        btn.querySelector('.download-action').innerText = originalText;
+                    });
+            });
+        }
+    });
 });
