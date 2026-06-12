@@ -561,7 +561,7 @@ input[type=range]::-webkit-slider-thumb:active {
     background-color: rgba(10, 10, 10, 0.8);
 }
 
-.download-card:hover {
+.download-card:not(.disabled-card):hover {
     border-color: var(--text-color);
     background-color: rgba(20, 20, 20, 0.8);
 }
@@ -607,9 +607,15 @@ input[type=range]::-webkit-slider-thumb:active {
     border-radius: 2px;
 }
 
-.download-card:hover .download-action {
+.download-card:not(.disabled-card):hover .download-action {
     background-color: var(--accent-orange);
     color: white;
+}
+
+.disabled-card {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: transparent;
 }
 
 /* Footer */

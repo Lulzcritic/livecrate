@@ -188,4 +188,32 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+    
+    // Windows Download Button GitHub API Integration
+    const winDownloadBtn = document.getElementById('win-download-btn');
+    if (winDownloadBtn) {
+        winDownloadBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const originalText = winDownloadBtn.querySelector('.download-action').innerText;
+            winDownloadBtn.querySelector('.download-action').innerText = '...';
+            
+            fetch('https://api.github.com/repos/lulzcritic/livecrate-app/releases/latest')
+                .then(response => response.json())
+                .then(data => {
+                    const msiAsset = data.assets && data.assets.find(asset => asset.name.endsWith('.msi'));
+                    if (msiAsset) {
+                        window.location.href = msiAsset.browser_download_url;
+                    } else {
+                        alert("The latest version is not available yet.");
+                        winDownloadBtn.querySelector('.download-action').innerText = originalText;
+                    }
+                })
+                .catch(error => {
+                    console.error("GitHub API Error:", error);
+                    alert("Unable to fetch the latest version. Please try again later.");
+                    winDownloadBtn.querySelector('.download-action').innerText = originalText;
+                });
+        });
+    }
 });
